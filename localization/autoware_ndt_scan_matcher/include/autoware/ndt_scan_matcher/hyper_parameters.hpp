@@ -17,6 +17,7 @@
 
 #include "ndt_omp/multigrid_ndt_omp.h"
 
+#include <autoware/agnocast_wrapper/node.hpp>
 #include <rclcpp/rclcpp.hpp>
 
 #include <algorithm>
@@ -103,10 +104,11 @@ struct HyperParameters
     double update_distance{};
     double map_radius{};
     double lidar_radius{};
+    bool publish_loaded_map{};
   } dynamic_map_loading{};
 
 public:
-  explicit HyperParameters(rclcpp::Node * node)
+  explicit HyperParameters(autoware::agnocast_wrapper::Node * node)
   {
     frame.base_frame = node->declare_parameter<std::string>("frame.base_frame");
     frame.ndt_base_frame = node->declare_parameter<std::string>("frame.ndt_base_frame");
@@ -191,6 +193,8 @@ public:
       node->declare_parameter<double>("dynamic_map_loading.map_radius");
     dynamic_map_loading.lidar_radius =
       node->declare_parameter<double>("dynamic_map_loading.lidar_radius");
+    dynamic_map_loading.publish_loaded_map =
+      node->declare_parameter<bool>("dynamic_map_loading.publish_loaded_map");
   }
 };
 
